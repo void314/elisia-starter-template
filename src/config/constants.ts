@@ -14,7 +14,10 @@ const env = createEnv({
             PORT: v.optional(v.number(), 3032)
         },
         shared: {
-            NODE_ENV: v.optional(v.union([v.literal('development'), v.literal('production')]), 'development'),
+            NODE_ENV: v.optional(
+                v.union([v.literal('development'), v.literal('production'), v.literal('test')]),
+                'development'
+            ),
             VERCEL_ENV: v.optional(
                 v.union([v.literal('development'), v.literal('preview'), v.literal('production')]),
                 'development'

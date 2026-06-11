@@ -24,7 +24,7 @@ import { env } from './config/constants'
 const app = new Elysia()
     // * Global Error Handler
     .use(globalErrorHandler)
-    .use(logger({ level: env.NODE_ENV === 'development' ? 'info' : 'debug' }))
+    .use(logger({ level: env.NODE_ENV === 'development' ? 'info' : 'error' }))
     // * OpenAPI Documentation
     .use(
         openapi({

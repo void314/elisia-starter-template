@@ -1,11 +1,9 @@
-import Elysia from "elysia";
+import Elysia from 'elysia'
 
-import { healthController } from "./modules/health";
+import { healthController } from './modules/health'
 
 const router = new Elysia({
-    prefix: "/api",
-});
+    prefix: '/api'
+}).use(healthController)
 
-router.group("/health", app => app.use(healthController));
-
-export default router;
+export default router

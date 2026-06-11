@@ -1,0 +1,26 @@
+{
+    "printWidth": 115,
+    "tabWidth": 4,
+    "semi": false,
+    "trailingComma": "none",
+    "singleQuote": true,
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "jsxSingleQuote": false,
+    "bracketSameLine": false,
+    "endOfLine": "crlf",
+    "importOrder": [
+        "^@elysia/(.*)$",
+        "^@elysiajs/(.*)$",
+        "@opentelemetry(.*)$",
+        "^@(.*)$",
+        "^@/(.*)$",
+        "<THIRD_PARTY_MODULES>",
+        "node:(.*)$",
+        "^[./]"
+    ],
+    "importOrderSeparation": true,
+    "importOrderSortSpecifiers": true,
+    "importOrderGroupNamespaceSpecifiers": true,
+    "plugins": ["@trivago/prettier-plugin-sort-imports"]
+}

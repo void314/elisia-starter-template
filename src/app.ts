@@ -40,7 +40,8 @@ const app = new Elysia()
     .use(
         staticPlugin({
             assets: 'public',
-            prefix: '/'
+            prefix: '/',
+            detail: { hide: true }
         })
     )
     // * CORS [https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS]

@@ -1,9 +1,13 @@
 import * as v from 'valibot'
 
-export const HealthModel = {
-    response: v.object({
-        status: v.union([v.literal('online'), v.literal('error')])
-    })
-}
+export const healthResponse200 = v.object({
+    status: v.literal('online')
+})
 
-export type HealthResponse = v.InferOutput<typeof HealthModel.response>
+export const healthResponse400 = v.object({
+    status: v.literal('error'),
+    message: v.string()
+})
+
+export type HealthResponse200 = v.InferOutput<typeof healthResponse200>
+export type HealthResponse400 = v.InferOutput<typeof healthResponse400>

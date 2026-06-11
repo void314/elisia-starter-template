@@ -10,7 +10,10 @@ import staticPlugin from '@elysiajs/static'
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto'
 import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-node'
 
+import { logger } from '@bogeychan/elysia-logger'
 import { toJsonSchema } from '@valibot/to-json-schema'
+
+import { rateLimit } from 'elysia-rate-limit'
 
 import { globalErrorHandler } from './plugins/error-handler'
 
@@ -21,6 +24,7 @@ import { env } from './config/constants'
 const app = new Elysia()
     // * Global Error Handler
     .use(globalErrorHandler)
+    .use(logger({ level: env.NODE_ENV === 'development' ? 'info' : 'debug' }))
     // * OpenAPI Documentation
     .use(
         openapi({
@@ -61,6 +65,23 @@ const app = new Elysia()
     .use(
         opentelemetry({
             spanProcessors: [new BatchSpanProcessor(new OTLPTraceExporter())]
+        })
+    )
+    // * Rate Limit [https://elysia.dev/plugins/rate-limit]
+    .use(
+        rateLimit({
+            max: env.RATE_LIMIT_MAX_REQUESTS,
+            headers: true,
+            duration: env.RATE_LIMIT_WINDOW,
+            countFailedRequest: true,
+            errorResponse: new Response('rate-limited', {
+                status: 429,
+                headers: new Headers({
+                    'Content-Type': 'text/plain'
+                }),
+                statusText: 'rate-limited'
+            }),
+            scoping: 'global'
         })
     )
     // * Mount Router

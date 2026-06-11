@@ -11,7 +11,9 @@ const env = createEnv({
             PUBLIC_APP_VERSION: v.optional(v.string(), pkg.version)
         },
         private: {
-            PORT: v.optional(v.number(), 3032)
+            PORT: v.optional(v.number(), 3032),
+            RATE_LIMIT_MAX_REQUESTS: v.optional(v.number(), 100),
+            RATE_LIMIT_WINDOW: v.optional(v.number(), 60 * 1000)
         },
         shared: {
             NODE_ENV: v.optional(

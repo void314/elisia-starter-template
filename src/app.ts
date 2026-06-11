@@ -1,39 +1,39 @@
+import Elysia from 'elysia'
+
 import { opentelemetry } from '@elysia/opentelemetry'
 
 import cors from '@elysiajs/cors'
+import { openapi } from '@elysiajs/openapi'
 import serverTiming from '@elysiajs/server-timing'
 import staticPlugin from '@elysiajs/static'
-import { swagger } from '@elysiajs/swagger'
 
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto'
 import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-node'
 
-import Elysia from 'elysia'
+import { toJsonSchema } from '@valibot/to-json-schema'
 
 import { globalErrorHandler } from './plugins/error-handler'
+
 import router from './router'
+
+import { env } from './config/constants'
 
 const app = new Elysia()
     // * Global Error Handler
     .use(globalErrorHandler)
-    // * Swagger Documentation
+    // * OpenAPI Documentation
     .use(
-        swagger({
-            swaggerOptions: {
-                deepLinking: true,
-                filter: true,
-                docExpansion: 'list'
-            },
-            autoDarkMode: true,
+        openapi({
             documentation: {
                 info: {
-                    title: 'Elysia API',
-                    version: '1.0.0',
-                    description: 'Elysia API Documentation'
+                    title: env.PUBLIC_APP_NAME,
+                    version: env.PUBLIC_APP_VERSION,
+                    description: `${env.PUBLIC_APP_NAME} API Documentation`
                 }
             },
-            path: '/docs',
-            specPath: '/swagger.json'
+            // * Map Valibot to JSON Schema [https://valibot.dev/guides/json-schema]
+            mapJsonSchema: { valibot: toJsonSchema },
+            path: '/docs'
         })
     )
     // * Load static files

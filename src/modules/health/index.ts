@@ -5,12 +5,14 @@ import { HealthService } from './service'
 
 const healthService = new HealthService()
 
-export const healthController = new Elysia({ prefix: '/health' })
-    .model('HealthModel', HealthModel.response)
-    .get('/', () => healthService.check(), {
-        response: 'HealthModel',
+export const healthController = new Elysia({ prefix: '/health', detail: { tags: ['Health'] } }).get(
+    '/',
+    () => healthService.check(),
+    {
+        response: HealthModel.response,
         detail: {
             summary: 'Health Check API',
-            tags: ['Health']
+            description: 'Check the health of the application'
         }
-    })
+    }
+)

@@ -10,6 +10,7 @@
     "bracketSameLine": false,
     "endOfLine": "crlf",
     "importOrder": [
+        "^elysia$",
         "^@elysia/(.*)$",
         "^@elysiajs/(.*)$",
         "@opentelemetry(.*)$",
@@ -17,6 +18,9 @@
         "^@/(.*)$",
         "<THIRD_PARTY_MODULES>",
         "node:(.*)$",
+        "^./plugins(.*)$",
+        "^./router(.*)$",
+        "^./config(.*)$",
         "^[./]"
     ],
     "importOrderSeparation": true,

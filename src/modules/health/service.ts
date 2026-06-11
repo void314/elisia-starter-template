@@ -1,7 +1,9 @@
+import type { HealthResponse } from './model'
+
 export class HealthService {
-    public check(): { status: string } {
+    public check(): HealthResponse {
         return {
-            status: 'ok'
+            status: 'online'
         }
     }
 }

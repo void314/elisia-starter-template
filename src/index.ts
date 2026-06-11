@@ -1,7 +1,27 @@
-import { Elysia } from "elysia";
+import app from "./app";
+import router from "./router";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+app.use(router);
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+app.onStart(() => {
+    console.log(`-`.repeat(50));
+    console.log(`🦊 [Elysia] is running at ${app.server?.url}`);
+    console.log(`🦊 [Swagger] is running at ${app.server?.url}docs`);
+    console.log(`-`.repeat(50));
+});
+
+app.onStop(() => {
+    console.log(`-`.repeat(50));
+    console.log(`🦊 [Elysia] is stopped`);
+    console.log(`-`.repeat(50));
+});
+
+app.onError(({ code, error, path }) => {
+    console.log(`-`.repeat(50));
+    console.log(`🦊 [Elysia] is error`, (error as Error).message);
+    console.log(`🦊 [Elysia] is error[code]`, code);
+    console.log(`🦊 [Elysia] is error[path]`, path);
+    console.log(`-`.repeat(50));
+});
+
+app.listen(3032);
